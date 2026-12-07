@@ -1,0 +1,50 @@
+/* ==========================================================
+   PENGURUS / KHUSUS
+   Elemen yang hanya dipakai dashboard pengurus.
+   ========================================================== */
+.pg-sambutan {
+  margin-bottom: 20px;
+  padding: 24px;
+  border: 1px solid #e1e9f0;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #eef4f9 0%, #e5edf4 100%);
+  color: var(--teks);
+  box-shadow: var(--bayang-lembut);
+}
+.pg-sambutan h1 {
+  margin-bottom: 6px;
+  color: var(--primary-700);
+}
+.pg-sambutan p {
+  color: #5f6a76;
+  font-size: 0.92rem;
+}
+.pg-sambutan .badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  background: rgba(93, 100, 112, 0.1);
+  color: var(--primary-700);
+}
+.pg-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.pg-aksi a {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid #dbe5ee;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--primary-700);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.pg-aksi a:hover {
+  background: #f5f8fb;
+}
+.pg-pesan {
+  max-width: 520px;
+  white-space: pre-line;
+}

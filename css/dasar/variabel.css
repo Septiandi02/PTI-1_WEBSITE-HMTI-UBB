@@ -1,0 +1,11 @@
+/* ==========================================================
+   DASAR / VARIABEL
+   Token warna yang dipakai seluruh modul website publik.
+   ========================================================== */
+:root {
+  --primary: #5d6470;
+  --soft: #a3b3c1;
+  --bg: #f2f5f8;
+  --teks: #26292e;
+  --putih: #ffffff;
+}

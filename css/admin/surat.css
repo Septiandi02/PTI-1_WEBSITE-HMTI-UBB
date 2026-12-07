@@ -1,0 +1,363 @@
+/* ==========================================================
+   MODUL SURAT
+   Kartu pengajuan, stepper progres, dan form pembaruan tahap.
+   Dipakai panel admin dan pengurus.
+   ========================================================== */
+.surat-ringkasan {
+  margin-bottom: 18px;
+}
+
+.surat-riwayat-kepala {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 22px 0 4px;
+}
+.surat-riwayat-kepala h2 {
+  margin-bottom: 2px;
+}
+.surat-riwayat-kepala p {
+  font-size: 0.78rem;
+  color: #7a8591;
+}
+.surat-refresh {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--primary);
+  border-bottom: 1px solid var(--soft);
+}
+
+/* ===== Daftar kartu surat ===== */
+.daftar-surat {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.surat-kartu {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--putih);
+  border: 1px solid var(--garis);
+  box-shadow: var(--bayang-lembut);
+}
+.surat-kepala {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.surat-kepala > .ikon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--primary-100);
+  color: var(--primary);
+}
+.surat-kepala strong {
+  display: block;
+  font-size: 0.89rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.surat-kepala small {
+  display: block;
+  font-size: 0.73rem;
+  color: #7a8591;
+}
+.surat-kepala .badge {
+  flex: none;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.surat-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+  font-size: 0.78rem;
+}
+.surat-meta span {
+  display: block;
+  font-size: 0.68rem;
+  color: #7a8591;
+}
+
+.surat-keperluan {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #f8fafc;
+  font-size: 0.79rem;
+  color: #4a5260;
+}
+
+/* ===== Stepper progres ===== */
+.surat-stepper {
+  display: flex;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.surat-step {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+}
+.surat-step::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: -50%;
+  width: 100%;
+  height: 2px;
+  background: var(--garis);
+}
+.surat-step:first-child::before {
+  display: none;
+}
+.surat-step.lewat::before,
+.surat-step.aktif::before {
+  background: var(--success);
+}
+.surat-step-titik {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: 0 auto 6px;
+  border: 2px solid var(--garis);
+  border-radius: 50%;
+  background: var(--putih);
+  color: #7a8591;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.surat-step.lewat .surat-step-titik {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+.surat-step.aktif .surat-step-titik {
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(81, 90, 100, 0.12);
+}
+.surat-step.batal .surat-step-titik {
+  border-style: dashed;
+}
+.surat-step-label {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #7a8591;
+}
+.surat-step.lewat .surat-step-label {
+  color: #4a5260;
+}
+.surat-step.aktif .surat-step-label {
+  color: var(--primary);
+  font-weight: 700;
+}
+.surat-keterangan-tahap {
+  font-size: 0.76rem;
+  color: #7a8591;
+}
+
+/* ===== Progres ringkas di baris tabel ===== */
+.mini-progres {
+  display: inline-flex;
+  gap: 2px;
+  width: 72px;
+  margin-top: 4px;
+  vertical-align: middle;
+}
+.mini-progres span {
+  display: block;
+  flex: 1;
+  height: 5px;
+  border-radius: 2px;
+  background: #e3e8ed;
+}
+.mini-progres span.isi {
+  background: var(--success);
+}
+.mini-progres.batal span {
+  background: var(--danger-bg);
+}
+.progres-sel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+.progres-sel small {
+  margin-top: 0;
+}
+.dokumen-tabel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ===== Form aksi di dalam tabel ===== */
+.aksi-form-tabel {
+  display: grid;
+  gap: 6px;
+  min-width: 190px;
+}
+.aksi-form-tabel .baris {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.aksi-form-tabel input[type="text"] {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #d9e3ec;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.78rem;
+}
+.aksi-form-tabel .btn {
+  padding: 6px 11px;
+  font-size: 0.76rem;
+}
+
+/* ===== Catatan admin ===== */
+.surat-catatan {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--info-bg);
+  color: var(--info);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.surat-catatan .ikon {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin-top: 1px;
+}
+.surat-catatan.merah {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* ===== Dokumen surat ===== */
+.surat-dokumen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px dashed #cfdbe6;
+  border-radius: 6px;
+  background: #f8fafc;
+}
+.surat-dokumen > .ikon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--primary);
+}
+.surat-dokumen-isi {
+  min-width: 0;
+  flex: 1 1 160px;
+}
+.surat-dokumen-isi strong {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  word-break: break-word;
+}
+.surat-dokumen-isi small {
+  display: block;
+  font-size: 0.7rem;
+  color: #7a8591;
+}
+.surat-tautan {
+  word-break: break-all;
+}
+.surat-dokumen-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.surat-dokumen-aksi form {
+  display: flex;
+}
+
+/* ===== Form pembaruan progres (admin) ===== */
+.surat-form {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--garis);
+}
+.surat-form-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.surat-field {
+  min-width: 0;
+}
+.surat-field label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #7a8591;
+}
+.surat-field select,
+.surat-field input[type="url"],
+.surat-field input[type="file"],
+.surat-field textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d9e3ec;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--teks);
+}
+.surat-field textarea {
+  resize: vertical;
+}
+.surat-field select:focus,
+.surat-field input:focus,
+.surat-field textarea:focus {
+  outline: none;
+  border-color: var(--soft);
+  box-shadow: 0 0 0 3px rgba(93, 100, 112, 0.12);
+}
+.surat-form-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 480px) {
+  .surat-step-label {
+    font-size: 0.6rem;
+  }
+  .surat-kepala {
+    flex-wrap: wrap;
+  }
+  .surat-kepala .badge {
+    margin-left: 44px;
+  }
+}

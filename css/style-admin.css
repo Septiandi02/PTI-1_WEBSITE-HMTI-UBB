@@ -1,0 +1,27 @@
+/* ==========================================================
+   ENTRY STYLESHEET - PANEL ADMIN
+   File ini tetap dipanggil oleh admin/ad_header.php
+   (css/style-admin.css). Aturan desain admin dipecah per bagian
+   dan digabungkan di sini agar struktur PHP tidak berubah.
+
+   Urutan import menentukan urutan cascade:
+   1. Dasar      : variabel, reset, tipografi
+   2. Tata letak : header, sidebar, konten, footer
+   3. Komponen   : kartu, statistik, tombol, badge
+   4. Dasbor     : beranda, kartu aksi, pemilihan barang
+   5. Kas        : laporan keuangan dan dokumen bukti
+   6. Surat      : pengajuan surat dan stepper progres
+   7. Absensi    : sesi dan pengisian kehadiran
+   8. Tabel      : tabel data dan thumbnail
+   9. Form       : input, notifikasi, aksi form
+   ========================================================== */
+@import url("admin/dasar.css?v=20261019l");
+@import url("admin/tata-letak.css?v=20261118a");
+@import url("admin/komponen.css?v=20261118a");
+@import url("komponen/wajib.css?v=20261117a");
+@import url("admin/dasbor.css?v=20261108g");
+@import url("admin/kas.css?v=20261110b");
+@import url("admin/surat.css?v=20261019l");
+@import url("admin/absensi.css?v=20261019l");
+@import url("admin/tabel.css?v=20261117b");
+@import url("admin/form.css?v=20261118b");

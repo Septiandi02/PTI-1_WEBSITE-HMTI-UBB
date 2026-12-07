@@ -1,0 +1,334 @@
+/* ==========================================================
+   MODUL / TENTANG KAMI
+   Profil & sejarah, visi & misi, serta struktur organisasi.
+   ========================================================== */
+
+/* ===== Profil ===== */
+.kartu-besar h2 {
+  color: var(--primary);
+  margin-bottom: 8px;
+  text-align: center;
+}
+.logo-filosofi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.filosofi-isi {
+  width: 100%;
+  max-width: 760px;
+  text-align: left;
+}
+.filosofi-isi h3 {
+  margin: 20px 0 8px;
+  color: var(--primary);
+  font-size: 1rem;
+}
+.filosofi-isi h3:first-child {
+  margin-top: 0;
+}
+.filosofi-isi p {
+  color: #4a5260;
+}
+.filosofi-isi ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+.filosofi-isi li {
+  color: #4a5260;
+  padding-left: 4px;
+}
+.filosofi-isi li::marker {
+  color: var(--soft);
+}
+.filosofi-isi li strong {
+  color: var(--primary);
+  font-weight: 600;
+}
+.video-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.video-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ===== Visi & Misi ===== */
+.label-kecil {
+  font-size: 0.8rem;
+  color: #7a8591;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.visimisi {
+  display: grid;
+  gap: 20px;
+  margin-top: 24px;
+}
+.visimisi-kartu {
+  display: grid;
+  gap: 20px;
+}
+.visimisi-kartu .kartu-besar {
+  margin-bottom: 0;
+  height: auto;
+}
+.kartu-ketua {
+  margin: 0;
+  padding: 20px;
+  background: var(--putih);
+  border-radius: 0;
+  text-align: center;
+  box-shadow: none;
+  transition: box-shadow 0.2s ease;
+}
+.kartu-ketua:hover {
+  box-shadow: 0 10px 24px rgba(93, 100, 112, 0.18);
+}
+.kartu-ketua .foto-ketua {
+  width: 100%;
+  max-width: 260px;
+  margin: 0 auto 12px;
+  border-radius: 0;
+}
+.kartu-ketua figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.kartu-ketua strong {
+  font-family: "Montserrat", sans-serif;
+  color: var(--primary);
+}
+
+/* ===== Kartu Visi & Misi (desain terbaru) ===== */
+.kartu-visi,
+.kartu-misi {
+  padding: 44px 32px;
+  text-align: center;
+}
+.kartu-visi h2,
+.kartu-misi h2 {
+  color: var(--primary);
+  font-size: 1.7rem;
+  margin-bottom: 0;
+}
+.kartu-visi h2::after,
+.kartu-misi h2::after {
+  content: "";
+  display: block;
+  width: 54px;
+  height: 3px;
+  margin: 12px auto 26px;
+  background: var(--soft);
+}
+.teks-visi {
+  max-width: 900px;
+  margin: 0 auto;
+  color: #5b6571;
+  font-size: 1rem;
+  line-height: 1.9;
+  text-align: center;
+}
+.misi-list {
+  counter-reset: misi;
+  display: grid;
+  gap: 22px 40px;
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: left;
+}
+.misi-list li {
+  counter-increment: misi;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0;
+  color: #5b6571;
+  font-size: 0.97rem;
+  line-height: 1.8;
+}
+.misi-list li::before {
+  content: counter(misi);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--putih);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.kartu-misi .misi-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== Struktur Organisasi (coverflow) ===== */
+.blok-struktur {
+  margin-top: 36px;
+}
+.blok-struktur h2 {
+  color: var(--primary);
+  text-align: center;
+}
+.blok-struktur > p {
+  margin: 4px 0 14px;
+  color: #5b6571;
+  text-align: center;
+}
+.carousel {
+  position: relative;
+  --w: 200px;
+}
+.stage {
+  position: relative;
+  min-height: 360px;
+  overflow: hidden;
+  perspective: 900px;
+  touch-action: pan-y; /* geser horizontal ditangani JS, vertikal tetap scroll */
+  user-select: none;
+}
+.kartu-orang {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: var(--w);
+  margin-left: calc(var(--w) / -2); /* membuat kartu rata tengah */
+  background: var(--putih);
+  border-radius: 0;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: none;
+  transition:
+    transform 0.5s ease,
+    opacity 0.5s ease,
+    filter 0.5s ease,
+    box-shadow 0.3s ease;
+}
+.kartu-orang:hover {
+  box-shadow: 0 10px 24px rgba(93, 100, 112, 0.22);
+}
+.kartu-orang[data-pos="0"] {
+  transform: translateX(0) translateZ(0) scale(1);
+  z-index: 3;
+}
+.kartu-orang[data-pos="-1"] {
+  transform: translateX(-68%) translateZ(-90px) rotateY(14deg) scale(0.86);
+  z-index: 2;
+  opacity: 0.8;
+  filter: brightness(0.85);
+  cursor: pointer;
+}
+.kartu-orang[data-pos="1"] {
+  transform: translateX(68%) translateZ(-90px) rotateY(-14deg) scale(0.86);
+  z-index: 2;
+  opacity: 0.8;
+  filter: brightness(0.85);
+  cursor: pointer;
+}
+.kartu-orang[data-pos="jauh"] {
+  transform: translateX(0) translateZ(-200px) scale(0.7);
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+.foto-orang {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+.inisial {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(160deg, var(--soft), var(--primary));
+  color: var(--putih);
+  font-family: "Montserrat", sans-serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.info-orang {
+  padding: 12px 10px 14px;
+  min-height: 76px;
+}
+.info-orang strong {
+  display: block;
+  color: var(--primary);
+}
+.info-orang small {
+  color: #7a8591;
+}
+.panah {
+  display: none;
+} /* HP: digeser dengan jari */
+
+/* ===== Tampilan PC ===== */
+@media (min-width: 900px) {
+  .logo-filosofi {
+    text-align: left;
+  }
+  .logo-filosofi h2 {
+    text-align: center;
+  }
+  .visimisi.dengan-foto {
+    grid-template-columns: 300px 1fr;
+    align-items: start;
+  }
+  .visimisi.dengan-foto .visimisi-kartu {
+    grid-template-columns: 1fr;
+  }
+  /* Misi dua kolom seperti desain */
+  .misi-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Carousel struktur: tombol panah di PC */
+  .carousel {
+    --w: 240px;
+  }
+  .panah {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--putih);
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    transition:
+      background 0.2s,
+      transform 0.2s;
+  }
+  .panah:hover {
+    background: #4b525c;
+    transform: translateY(-50%) scale(1.08);
+  }
+  .prev {
+    left: calc(50% - var(--w) * 1.11 - 64px);
+  }
+  .next {
+    right: calc(50% - var(--w) * 1.11 - 64px);
+  }
+}

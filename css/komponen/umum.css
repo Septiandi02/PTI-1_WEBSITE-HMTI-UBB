@@ -1,0 +1,49 @@
+/* ==========================================================
+   KOMPONEN / UMUM
+   Elemen yang dipakai lintas halaman publik.
+   ========================================================== */
+
+/* ===== Konten ===== */
+main {
+  flex: 1 0 auto;
+  min-height: 60vh;
+}
+.halaman {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+.halaman h1 {
+  color: var(--primary);
+  margin-bottom: 12px;
+  text-align: center;
+}
+.halaman > .kosong,
+.halaman > .label-kecil {
+  text-align: center;
+}
+.kosong {
+  color: #7a8591;
+  font-style: italic;
+}
+
+/* Subjudul halaman (bukan empty state) */
+.sub-halaman {
+  max-width: 640px;
+  margin: 0 auto 8px;
+  text-align: center;
+  color: #5b6571;
+  font-size: 0.95rem;
+}
+.sub-halaman a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ===== Tautan kembali ===== */
+.link-kembali {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--primary);
+  font-weight: 500;
+}

@@ -1,0 +1,445 @@
+/* ==========================================================
+   ADMIN / TATA LETAK
+   Header, navigasi (drawer + bottom bar), area konten, footer.
+   Mobile-first: drawer dari kiri + bottom navigation.
+   ========================================================== */
+
+/* ===== Header ===== */
+.ad-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--garis);
+  backdrop-filter: blur(12px);
+}
+.ad-menu-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--garis);
+  border-radius: 6px;
+  background: #f3f6f9;
+  color: var(--primary);
+  cursor: pointer;
+}
+.ad-menu-btn .ikon {
+  width: 20px;
+  height: 20px;
+}
+.ad-menu-btn:active {
+  transform: scale(0.96);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  color: var(--teks);
+}
+.brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(93, 100, 112, 0.1);
+}
+.brand-teks {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.brand-teks strong {
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+.brand-teks small {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7a8591;
+}
+.ad-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-left: auto;
+}
+.ad-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--putih);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.ad-user-teks {
+  display: none;
+  min-width: 0;
+  text-align: right;
+  line-height: 1.2;
+}
+.ad-user-teks strong {
+  display: block;
+  max-width: 190px;
+  overflow: hidden;
+  font-size: 0.81rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ad-user-teks small {
+  font-size: 0.7rem;
+  color: #7a8591;
+  text-transform: capitalize;
+}
+
+/* ===== Kerangka halaman ===== */
+.dashboard-bd {
+  min-width: 0;
+}
+body.dashboard {
+  padding-bottom: calc(70px + env(safe-area-inset-bottom));
+}
+
+/* ===== Sidebar / drawer ===== */
+.ad-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: rgba(20, 24, 30, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+body.nav-open .ad-scrim {
+  opacity: 1;
+  pointer-events: auto;
+}
+body.nav-open {
+  overflow: hidden;
+}
+.ad-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  width: min(86vw, 300px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 0 24px;
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 8px 0 30px rgba(41, 47, 56, 0.18);
+  transform: translateX(-102%);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+body.nav-open .ad-sidebar {
+  transform: none;
+}
+.ad-sidebar-kepala {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 16px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+.ad-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.ad-sidebar-brand img {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #ffffff;
+}
+.ad-sidebar-tutup {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.ad-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 10px;
+}
+.ad-menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 12px;
+  border-radius: 6px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+}
+.ad-menu a .ikon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: rgba(255, 255, 255, 0.78);
+}
+.ad-menu a:hover:not(.aktif) {
+  background: rgba(163, 179, 193, 0.45);
+  color: #ffffff;
+}
+.ad-menu a:hover:not(.aktif) .ikon {
+  color: #ffffff;
+}
+.ad-menu a.aktif,
+.ad-menu a.aktif:hover {
+  background: var(--soft);
+  color: #2b3037;
+  box-shadow: none;
+  font-weight: 600;
+}
+.ad-menu a.aktif .ikon {
+  color: #2b3037;
+}
+
+/* ===== Submenu dropdown (Inventaris & Peminjaman) ===== */
+.ad-menu-grup details {
+  margin: 0;
+}
+.ad-menu-grup summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 12px;
+  border-radius: 6px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  list-style: none;
+  cursor: pointer;
+}
+.ad-menu-grup summary::-webkit-details-marker {
+  display: none;
+}
+.ad-menu-grup summary::after {
+  content: "\25BE";
+  margin-left: auto;
+  font-size: 0.72rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.7);
+  transition: transform 0.15s ease;
+}
+.ad-menu-grup details[open] summary::after {
+  transform: rotate(180deg);
+}
+.ad-menu-grup summary:hover:not(.aktif) {
+  background: rgba(163, 179, 193, 0.45);
+  color: #ffffff;
+}
+.ad-menu-grup summary:hover:not(.aktif) .ikon,
+.ad-menu-grup summary:hover:not(.aktif)::after {
+  color: #ffffff;
+}
+.ad-menu-grup summary.aktif,
+.ad-menu-grup summary.aktif:hover {
+  background: var(--soft);
+  color: #2b3037;
+  font-weight: 600;
+}
+.ad-menu-grup summary.aktif .ikon,
+.ad-menu-grup summary.aktif::after {
+  color: #2b3037;
+}
+.ad-menu-grup summary .ikon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: rgba(255, 255, 255, 0.78);
+}
+.ad-submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 3px 0 2px 30px;
+  padding-left: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+}
+.ad-menu .ad-submenu a {
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+}
+.ad-menu .ad-submenu a:hover:not(.aktif) {
+  background: rgba(163, 179, 193, 0.45);
+  color: #ffffff;
+}
+.ad-menu .ad-submenu a.aktif,
+.ad-menu .ad-submenu a.aktif:hover {
+  background: var(--soft);
+  color: #2b3037;
+  font-weight: 600;
+}
+.ad-menu-pisah {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* ===== Bottom navigation (HP) ===== */
+.ad-bottomnav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 5px 4px calc(5px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid var(--garis);
+  backdrop-filter: blur(12px);
+}
+.ad-bottomnav a,
+.ad-bottomnav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #7a8591;
+  font: inherit;
+  font-size: 0.65rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.ad-bottomnav .ikon {
+  width: 21px;
+  height: 21px;
+}
+.ad-bottomnav a.aktif {
+  color: var(--primary);
+  background: #f3f6f9;
+  font-weight: 600;
+}
+
+/* ===== Area konten & footer ===== */
+.ad-konten {
+  min-width: 0;
+  padding: 18px 16px 26px;
+}
+.ad-konten > h1:first-child {
+  margin-bottom: 2px;
+}
+.ad-footer {
+  padding: 4px 16px 24px;
+  text-align: center;
+  font-size: 0.74rem;
+  color: #7a8591;
+}
+
+/* ===== Tampilan PC ===== */
+@media (min-width: 600px) {
+  .ad-header {
+    padding: 10px 20px;
+  }
+  .ad-user-teks {
+    display: block;
+  }
+}
+
+@media (min-width: 900px) {
+  body.dashboard {
+    padding-bottom: 0;
+  }
+  .ad-header {
+    padding: 11px 32px;
+  }
+  .ad-menu-btn {
+    display: none;
+  }
+  .dashboard-bd {
+    display: grid;
+    grid-template-columns: 244px minmax(0, 1fr);
+    align-items: start;
+    min-height: calc(100vh - 58px);
+    background: linear-gradient(
+      90deg,
+      var(--primary) 0 244px,
+      transparent 244px
+    );
+  }
+  .ad-scrim,
+  .ad-bottomnav {
+    display: none;
+  }
+  .ad-sidebar {
+    position: sticky;
+    top: 58px;
+    bottom: auto;
+    width: auto;
+    height: calc(100vh - 58px);
+    padding: 8px 0 20px;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--primary);
+    box-shadow: none;
+    transform: none;
+  }
+  .ad-sidebar-kepala {
+    display: none;
+  }
+  .ad-menu {
+    padding: 10px 12px;
+  }
+  .ad-konten {
+    max-width: 1180px;
+    padding: 28px 32px 40px;
+  }
+  .ad-footer {
+    grid-column: 2;
+    padding: 16px 32px 28px;
+    border-top: 1px solid var(--garis);
+    background: var(--bg);
+  }
+}

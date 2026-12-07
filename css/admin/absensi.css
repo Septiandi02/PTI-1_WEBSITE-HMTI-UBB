@@ -1,0 +1,158 @@
+/* ==========================================================
+   ADMIN / ABSENSI
+   Daftar pengurus dan pilihan status yang mudah disentuh.
+   ========================================================== */
+.absensi-panel {
+  padding: 14px;
+  border: 1px solid #cfd6dd;
+  border-radius: 6px;
+  background: var(--putih);
+  box-shadow: none;
+}
+.absensi-list {
+  display: grid;
+  gap: 2px;
+}
+.absensi-orang {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 13px 0;
+  border: 0;
+  border-bottom: 1px solid var(--garis);
+}
+.absensi-orang:last-child {
+  border-bottom: 0;
+}
+.absensi-identitas {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.absensi-identitas strong {
+  overflow-wrap: anywhere;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.absensi-inisial {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #dfe4e9;
+  border-radius: 50%;
+  background: #eef1f5;
+  color: var(--primary);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.absensi-status {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 6px;
+  background: #f2f5f8;
+}
+.absensi-status input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.absensi-status label {
+  display: grid;
+  place-items: center;
+  min-height: 36px;
+  padding: 5px 2px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #66717d;
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.absensi-status label:hover {
+  background: rgba(255, 255, 255, 0.75);
+}
+.absensi-status input:focus-visible + label {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+.absensi-status input:checked + label {
+  background: var(--putih);
+  border-color: #e3e8ed;
+  box-shadow: 0 2px 5px rgba(38, 41, 46, 0.1);
+}
+.absensi-status input:checked + label.status-hadir {
+  color: #2d7a55;
+}
+.absensi-status input:checked + label.status-izin {
+  color: #2f5d8a;
+}
+.absensi-status input:checked + label.status-sakit {
+  color: #8a6414;
+}
+.absensi-status input:checked + label.status-alfa {
+  color: #9b2c3b;
+}
+.absensi-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--garis);
+}
+.absensi-actions > span {
+  font-size: 0.75rem;
+  color: #7a8591;
+}
+.absensi-actions .form-actions {
+  margin: 0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 600px) {
+  .absensi-panel {
+    padding: 20px;
+  }
+  .absensi-orang {
+    grid-template-columns: minmax(190px, 1fr) minmax(280px, 360px);
+    align-items: center;
+    gap: 20px;
+    padding: 10px 4px;
+  }
+  .absensi-status label {
+    min-height: 38px;
+    font-size: 0.76rem;
+  }
+  .absensi-actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

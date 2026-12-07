@@ -1,0 +1,30 @@
+# Folder panel admin. Fragmen modul hanya boleh dijalankan lewat ad_index.php.
+# Akses langsung dicegah agar galat PHP tidak membocorkan path server.
+
+Options -Indexes
+
+# Satu-satunya titik masuk panel.
+<FilesMatch "^(ad_index)\.php$">
+    Require all granted
+</FilesMatch>
+
+# Fragmen tampilan & pengaman sesi tidak boleh dibuka langsung.
+<FilesMatch "^(ad_beranda|ad_header|ad_sidebar|ad_footer|cek_sesi)\.php$">
+    Require all denied
+</FilesMatch>
+
+# Modul CRUD: dt_/form/hapus/proses hanya di-include oleh ad_index.php.
+# upload_editor.php tetap dibuka karena dipanggil fetch() dari editor,
+# dan berkas itu memverifikasi sesi serta token CSRF sendiri.
+<FilesMatch "^(dt_|form|hapus|proses).*\.php$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^(upload_editor)\.php$">
+    Require all granted
+</FilesMatch>
+
+# Berkas pratinjau membuat sesi palsu tanpa kredensial. Jangan pernah disajikan.
+<FilesMatch "_pratinjau">
+    Require all denied
+</FilesMatch>

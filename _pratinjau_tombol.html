@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pratinjau Tombol CRUD</title>
+<link rel="stylesheet" href="css/style-admin.css?v=20261110c">
+<style>
+  body { padding: 22px; }
+  h3 { margin: 22px 0 8px; font-size: .85rem; letter-spacing: .02em; text-transform: uppercase; color: #5d6470; }
+  .baris { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 0; }
+</style>
+</head>
+<body>
+<h1>Tombol CRUD</h1>
+<p class="ket">Create hijau, Read biru, Update oranye, Delete merah, Batal netral.</p>
+
+<h3>Toolbar modul</h3>
+<div class="toolbar-admin">
+  <a href="#" class="btn tambah">+ Tambah Data</a>
+  <a href="#" class="btn netral">&larr; Kelola Inventaris</a>
+</div>
+
+<h3>Baris tabel data</h3>
+<div class="kartu-tabel">
+  <div class="tabel-wrap">
+    <table class="tabel-data">
+      <thead>
+        <tr><th style="width:56px">No</th><th>Nama</th><th style="width:280px">Aksi</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="tengah">1</td>
+          <td>Contoh baris data</td>
+          <td>
+            <div class="baris-aksi">
+              <a href="#" class="btn lihat">Lihat</a>
+              <a href="#" class="btn edit">Edit</a>
+              <form class="inline" onsubmit="return false;"><button class="btn hapus">Hapus</button></form>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="tengah">2</td>
+          <td>Baris dengan tombol nonaktif</td>
+          <td>
+            <div class="baris-aksi">
+              <button class="btn tambah" disabled>Kirim</button>
+              <a href="#" class="btn edit">Ubah</a>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<h3>Aksi dokumen (kas dan surat)</h3>
+<div class="kartu-admin">
+  <div class="kas-aksi">
+    <a href="#" class="btn lihat">Lihat</a>
+    <a href="#" class="btn lihat kas-unduh">Unduh</a>
+    <a href="#" class="btn edit">Edit Laporan</a>
+    <form class="inline" onsubmit="return false;"><button class="btn hapus">Hapus</button></form>
+  </div>
+</div>
+
+<h3>Aksi form</h3>
+<div class="kartu-admin">
+  <div class="form-actions">
+    <button type="submit" class="btn tambah">Simpan Pengumuman</button>
+    <a href="#" class="btn netral">Batal</a>
+  </div>
+  <div class="form-actions" style="margin-top:12px">
+    <button type="submit" class="btn edit">Update Pengumuman</button>
+    <a href="#" class="btn netral">Batal</a>
+  </div>
+</div>
+
+<h3>Keadaan interaksi</h3>
+<div class="kartu-admin baris">
+  <a href="#" class="btn tambah">Normal</a>
+  <a href="#" class="btn tambah" style="filter:brightness(.9)">Hover</a>
+  <a href="#" class="btn tambah" style="filter:brightness(.82)">Active</a>
+  <a href="#" class="btn tambah" style="outline:3px solid rgba(31,106,168,.45);outline-offset:2px">Focus</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+/* ==========================================================
+   KOMPONEN / WAJIB
+   Penanda bintang pada label kolom yang wajib diisi.
+   ========================================================== */
+.form-group:has([required]) > label::after,
+.field:has([required]) > label::after {
+  content: " *";
+  color: var(--danger, #a8485a);
+  font-weight: 700;
+}
+
+/* Label yang membungkus input (form login/daftar): bintang di depan teks
+   agar tetap sebaris dan tidak jatuh ke bawah input. */
+label:has(> [required])::before {
+  content: "* ";
+  color: var(--danger, #a8485a);
+  font-weight: 700;
+}

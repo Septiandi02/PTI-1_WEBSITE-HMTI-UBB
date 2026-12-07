@@ -1,0 +1,30 @@
+/* ==========================================================
+   ENTRY STYLESHEET ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â WEBSITE PUBLIK
+   ==========================================================
+   File ini tetap dipanggil oleh us_header.php (css/style.css).
+   Seluruh aturan desain dipecah per modul dan digabungkan di sini
+   agar struktur PHP tidak perlu diubah.
+
+   Urutan import menentukan urutan cascade:
+   1. Dasar      : variabel & reset
+   2. Komponen   : elemen lintas halaman & kartu
+   3. Tata letak : header & footer
+   4. Modul      : beranda, tentang, proker, kegiatan, pengumuman,
+                   galeri, komunitas, auth
+   ========================================================== */
+@import url("dasar/variabel.css?v=20261108d");
+@import url("dasar/reset.css?v=20261108d");
+@import url("komponen/umum.css?v=20261108d");
+@import url("komponen/kartu.css?v=20261108d");
+@import url("komponen/wajib.css?v=20261117a");
+@import url("tata-letak/header.css?v=20261108d");
+@import url("tata-letak/footer.css?v=20261108d");
+@import url("modul/beranda.css?v=20261108d");
+@import url("modul/tentang.css?v=20261117c");
+@import url("modul/proker.css?v=20261108d");
+@import url("modul/kegiatan.css?v=20261108d");
+@import url("modul/pengumuman.css?v=20261108d");
+@import url("modul/galeri.css?v=20261108d");
+@import url("modul/komunitas.css?v=20261108d");
+@import url("modul/kontak.css?v=20261108d");
+@import url("modul/auth.css?v=20261108d");

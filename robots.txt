@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+
+# Jangan pindai panel dan berkas internal.
+Disallow: /admin/
+Disallow: /pengurus/
+Disallow: /config/
+Disallow: /database/
+Disallow: /tools/
+Disallow: /dokumen/
+Disallow: /uploads/kas/
+Disallow: /uploads/lampiran/
+Disallow: /uploads/surat/
+Disallow: /index.php?page=login
+Disallow: /index.php?page=daftar
+Disallow: /keuangan_dokumen.php
+Disallow: /surat_dokumen.php
+Disallow: /surat_lampiran.php
+
+# Parameter pencarian dan paginasi tidak perlu diindeks ganda.
+Disallow: /*?hal=
+Disallow: /*?dept=
+
+Sitemap: https://hmti.ti.ubb.ac.id/sitemap.xml

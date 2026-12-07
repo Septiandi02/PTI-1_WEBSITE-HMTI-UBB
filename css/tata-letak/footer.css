@@ -1,0 +1,57 @@
+/* ==========================================================
+   TATA LETAK / FOOTER
+   Footer, tautan cepat, informasi, dan media sosial.
+   ========================================================== */
+.user-footer {
+  flex-shrink: 0;
+  background: var(--primary);
+  color: var(--putih);
+  padding: 32px 16px 16px;
+}
+.footer-grid {
+  display: grid;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.user-footer h4 {
+  margin-bottom: 8px;
+  color: var(--soft);
+}
+.user-footer li {
+  margin-bottom: 4px;
+}
+.user-footer a:hover {
+  color: var(--soft);
+}
+.sosmed {
+  display: flex;
+  gap: 12px;
+}
+.sosmed a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--soft);
+  border-radius: 50%;
+}
+.sosmed svg {
+  width: 20px;
+  height: 20px;
+}
+.copyright {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--soft);
+}
+
+/* ===== Tampilan PC ===== */
+@media (min-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1.2fr 1fr 1.6fr 1fr;
+  }
+}

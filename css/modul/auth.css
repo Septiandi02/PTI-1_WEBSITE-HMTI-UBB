@@ -1,0 +1,127 @@
+/* ==========================================================
+   MODUL / AUTENTIKASI
+   Form login, pendaftaran, notifikasi, dan kolom kata sandi.
+   ========================================================== */
+
+/* ===== Kartu login & daftar ===== */
+.auth-card {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 28px 24px;
+  background: var(--putih);
+  border-radius: 0;
+  box-shadow: none;
+  transition: box-shadow 0.2s ease;
+}
+.auth-card:hover {
+  box-shadow: 0 10px 24px rgba(93, 100, 112, 0.18);
+}
+.auth-card h1 {
+  margin-bottom: 16px;
+}
+.auth-card label {
+  display: block;
+  margin-bottom: 14px;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+.auth-card input {
+  width: 100%;
+  margin-top: 4px;
+  padding: 11px 12px;
+  border: 1px solid var(--soft);
+  border-radius: 8px;
+  font: inherit;
+}
+.auth-card input:focus {
+  outline: 2px solid var(--primary);
+}
+.btn-form {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--putih);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-form:hover {
+  background: #4b525c;
+}
+.auth-link {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+.auth-link a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ===== Notifikasi ===== */
+.flash {
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+.flash.error {
+  background: #f8dde1;
+  color: #9b2c3b;
+}
+.flash.sukses {
+  background: #d8efe3;
+  color: #2d7a55;
+}
+
+/* ===== Kolom kata sandi ===== */
+.field {
+  margin-bottom: 14px;
+}
+.auth-card .field label {
+  margin-bottom: 4px;
+}
+.pw-wrap {
+  position: relative;
+}
+.pw-wrap input {
+  margin-top: 0;
+  padding-right: 46px;
+}
+.toggle-pw {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #7a8591;
+  cursor: pointer;
+}
+.toggle-pw:hover {
+  color: var(--primary);
+  background: var(--bg);
+}
+.toggle-pw .ikon-sembunyi {
+  display: none;
+}
+.toggle-pw.tampil .ikon-lihat {
+  display: none;
+}
+.toggle-pw.tampil .ikon-sembunyi {
+  display: block;
+}
+.hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: #7a8591;
+  line-height: 1.4;
+}

@@ -1,0 +1,72 @@
+﻿# .htaccess Website HMTI
+# Produksi : https://hmti.ti.ubb.ac.id  (DocumentRoot = akar proyek)
+# Lokal    : http://localhost/himti     (subfolder Laragon)
+#
+# Sengaja tanpa RewriteBase dan tanpa URL bersih: seluruh tautan serta aset
+# aplikasi bersifat relatif, sehingga alamat tetap berbentuk
+# index.php?page=... agar navigasi tidak putus di kedua lingkungan.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # --- 1. Domain kanonik + HTTPS ---------------------------------------
+    # www -> tanpa www
+    RewriteCond %{HTTP_HOST} ^www\.hmti\.ti\.ubb\.ac\.id$ [NC]
+    RewriteRule ^ https://hmti.ti.ubb.ac.id%{REQUEST_URI} [R=301,L,NE]
+
+    # http -> https, juga saat berada di balik reverse proxy kampus
+    RewriteCond %{HTTP_HOST} ^hmti\.ti\.ubb\.ac\.id$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteRule ^ https://hmti.ti.ubb.ac.id%{REQUEST_URI} [R=301,L,NE]
+
+    # --- 2. Tolak berkas dan folder internal -----------------------------
+    RewriteRule ^(config|database|tools|dokumen)(/|$) - [F,L,NC]
+    RewriteRule \.(sql|md|log|ini|env|bak|old|sh|py|lock|json|dist)$ - [F,L,NC]
+    RewriteRule ^(tes|reset_superadmin)\.php$ - [F,L,NC]
+    RewriteRule ^_pratinjau - [F,L,NC]
+
+    # --- 3. Sitemap XML --------------------------------------------------
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+    # HSTS hanya untuk domain produksi, agar akses lokal tidak terkunci HTTPS.
+    <If "%{HTTP_HOST} =~ /^(www\.)?hmti\.ti\.ubb\.ac\.id$/i">
+        Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    </If>
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript
+    AddOutputFilterByType DEFLATE application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
+
+# Blokir berkas titik (.git, .env, dan sejenisnya).
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "(^#.*#|\.(bak|conf|dist|orig|save|swp|swo|tmp))$">
+    Require all denied
+</FilesMatch>
+
+# Pesan galat tanpa membocorkan versi server.
+ServerSignature Off

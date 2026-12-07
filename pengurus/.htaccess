@@ -1,0 +1,24 @@
+# Folder panel pengurus. Fragmen modul hanya boleh dijalankan lewat pg_index.php.
+# Akses langsung dicegah agar galat PHP tidak membocorkan path server.
+
+Options -Indexes
+
+# Satu-satunya titik masuk panel.
+<FilesMatch "^(pg_index)\.php$">
+    Require all granted
+</FilesMatch>
+
+# Fragmen tampilan & pengaman sesi tidak boleh dibuka langsung.
+<FilesMatch "^(pg_beranda|pg_header|pg_sidebar|pg_footer|cek_sesi)\.php$">
+    Require all denied
+</FilesMatch>
+
+# Modul CRUD hanya di-include oleh pg_index.php.
+<FilesMatch "^(pg_kas|pg_absensi|pg_pinjam|pg_surat|pg_suara|pg_inventaris|pg_inventaris_form|pg_inventaris_hapus)\.php$">
+    Require all denied
+</FilesMatch>
+
+# Berkas pratinjau membuat sesi palsu tanpa kredensial. Jangan pernah disajikan.
+<FilesMatch "_pratinjau">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,160 @@
+/* ==========================================================
+   TATA LETAK / HEADER
+   Header, navigasi utama, dropdown, dan tombol login/daftar.
+   ========================================================== */
+
+/* ===== Header (tampilan HP dulu) ===== */
+.user-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--putih);
+  color: var(--teks);
+  border-bottom: 1px solid rgba(93, 100, 112, 0.15);
+  box-shadow: 0 2px 10px rgba(38, 41, 46, 0.08);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 10px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 1px;
+}
+.hamburger {
+  background: none;
+  border: 0;
+  color: var(--teks);
+  font-size: 1.8rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* Menu di HP: tersembunyi, terbuka saat kelas "buka" */
+.menubar {
+  display: none;
+  flex-basis: 100%;
+  margin-top: 10px;
+}
+.menubar.buka {
+  display: block;
+}
+.menu a {
+  display: block;
+  padding: 12px 8px;
+  border-radius: 8px;
+  border-bottom: 1px solid rgba(38, 41, 46, 0.15);
+}
+.menu a:hover,
+.menu a.aktif {
+  color: var(--primary);
+  background: rgba(93, 100, 112, 0.1);
+}
+
+/* Sub-menu (dropdown) di HP */
+.sub {
+  display: none;
+  padding-left: 8px;
+  background: var(--bg);
+}
+.punya-sub.buka > .sub {
+  display: block;
+}
+
+/* Tombol Login & Daftar */
+.menu-auth {
+  display: flex;
+  gap: 10px;
+  padding-top: 12px;
+}
+.menu-auth a {
+  border: 1px solid rgba(38, 41, 46, 0.35);
+  border-radius: 8px;
+  padding: 8px 18px;
+  text-align: center;
+  flex: 1;
+}
+.menu-auth a:hover {
+  background: var(--bg);
+}
+.btn-daftar {
+  background: var(--primary);
+  color: var(--putih);
+  font-weight: 600;
+}
+.menu-auth a.btn-daftar:hover {
+  color: var(--putih);
+  background: #4b525c;
+}
+
+/* ===== Tampilan PC (min 1200px) ===== */
+@media (min-width: 1200px) {
+  .user-header {
+    flex-wrap: nowrap;
+    padding: 10px 32px;
+  }
+  .hamburger {
+    display: none;
+  }
+  .menubar {
+    display: block;
+    flex-basis: auto;
+    margin: 0;
+  }
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .menu > li {
+    flex-shrink: 0;
+  }
+  .menu a {
+    border: 0;
+    padding: 10px 12px;
+    white-space: nowrap;
+  }
+
+  /* Dropdown melayang di bawah menu */
+  .punya-sub {
+    position: relative;
+  }
+  .sub {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 240px;
+    padding: 6px 0;
+    background: var(--putih);
+    border: 1px solid rgba(93, 100, 112, 0.15);
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(38, 41, 46, 0.18);
+  }
+  .sub a {
+    padding: 10px 16px;
+    color: var(--teks);
+    white-space: nowrap;
+  }
+  .sub a:hover {
+    background: var(--bg);
+    color: var(--primary);
+  }
+  .punya-sub:hover > .sub {
+    display: block;
+  }
+
+  .menu-auth {
+    padding: 0 0 0 12px;
+  }
+  .menu-auth a {
+    flex: none;
+    padding: 8px 18px;
+  }
+}

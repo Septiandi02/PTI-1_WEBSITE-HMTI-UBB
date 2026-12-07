@@ -1,0 +1,275 @@
+/* ==========================================================
+   ADMIN / KAS BULANAN
+   Rekap organisasi dan dokumen rincian yang juga dipakai
+   halaman kas pengurus.
+   ========================================================== */
+.kas-ringkasan {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 0 22px;
+}
+.kas-ringkasan .stat {
+  min-width: 0;
+  background: var(--putih);
+  border-color: var(--garis);
+  box-shadow: var(--bayang-lembut);
+}
+.kas-ringkasan .stat-nilai {
+  overflow-wrap: anywhere;
+  font-size: 1.05rem;
+  color: var(--primary-700);
+}
+.kas-ringkasan .kas-saldo-stat {
+  background: #f2f7fb;
+  border-color: #e1eaf2;
+}
+.kas-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 22px 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--garis);
+}
+.kas-toolbar h2,
+.kas-form-panel h2 {
+  margin: 0 0 3px;
+  font-size: 1rem;
+}
+.kas-toolbar p {
+  color: #68727d;
+  font-size: 0.78rem;
+}
+.kas-laporan-list {
+  display: grid;
+  gap: 12px;
+}
+.kas-laporan,
+.kas-form-panel {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--garis);
+  border-radius: 6px;
+  background: var(--putih);
+  box-shadow: none;
+}
+.kas-laporan-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--garis);
+}
+.kas-periode-label {
+  display: block;
+  margin-bottom: 2px;
+  color: #707a85;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+.kas-laporan-head h3 {
+  margin: 0;
+  color: #434b55;
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.08rem;
+}
+.kas-dokumen-jumlah {
+  flex: none;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: #5f6a76;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+.kas-laporan-angka {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 10px;
+  padding: 14px 0;
+}
+.kas-laporan-angka div {
+  min-width: 0;
+}
+.kas-laporan-angka small {
+  display: block;
+  margin-bottom: 3px;
+  color: #707a85;
+  font-size: 0.69rem;
+}
+.kas-laporan-angka strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--primary-700);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+.kas-laporan-angka strong.saldo-berjalan {
+  color: #39434e;
+}
+.kas-laporan-angka strong.negatif,
+.kas-saldo-preview strong.negatif {
+  color: #854852;
+}
+.kas-catatan-ringkas {
+  margin: 0 0 12px;
+  padding: 9px 11px;
+  border-left: 3px solid var(--soft);
+  background: #f6f9fc;
+  color: #5f6974;
+  font-size: 0.79rem;
+  white-space: pre-line;
+}
+.kas-laporan-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 11px;
+  border-top: 1px solid var(--garis);
+  color: #747e88;
+  font-size: 0.7rem;
+}
+.kas-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.kas-aksi form {
+  display: inline-flex;
+}
+.kas-aksi .btn {
+  min-height: 34px;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+}
+.kas-unduh {
+  display: inline-block;
+  border-radius: 6px;
+  font-size: 0.75rem;
+}
+.kas-dokumen-list {
+  display: grid;
+  gap: 0;
+  margin: 2px 0 12px;
+  border-top: 1px solid var(--garis);
+}
+.kas-dokumen-judul {
+  padding: 10px 0 5px;
+  color: #525c67;
+  font-size: 0.77rem;
+  font-weight: 600;
+}
+.kas-dokumen-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 9px 0;
+  border-top: 1px solid var(--garis);
+}
+.kas-dokumen-item > div:first-child {
+  min-width: 0;
+}
+.kas-dokumen-item strong,
+.kas-dokumen-item small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.kas-dokumen-item strong {
+  color: #4e5863;
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+.kas-dokumen-item small {
+  margin-top: 2px;
+  color: #77818b;
+  font-size: 0.68rem;
+}
+.kas-belum-dokumen {
+  padding: 9px 0 12px;
+  color: #737d87;
+  font-size: 0.75rem;
+}
+.kas-kosong {
+  padding: 24px 18px;
+  border: 1px solid var(--garis);
+  border-radius: 6px;
+  background: #fbfdff;
+  color: #56606b;
+  text-align: center;
+}
+.kas-kosong strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #454e58;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.96rem;
+}
+.kas-kosong p {
+  font-size: 0.79rem;
+}
+.kas-saldo-preview {
+  display: grid;
+  gap: 2px;
+  margin: 2px 0 18px;
+  padding: 13px 15px;
+  border-left: 4px solid var(--primary);
+  border-radius: 0 6px 6px 0;
+  background: #f3f7fb;
+}
+.kas-saldo-preview span {
+  color: #5e6873;
+  font-size: 0.75rem;
+}
+.kas-saldo-preview strong {
+  color: #3f4852;
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.25rem;
+}
+.kas-saldo-preview small {
+  color: #707a85;
+  font-size: 0.69rem;
+}
+.kas-form-panel {
+  margin-bottom: 16px;
+}
+.kas-form-panel .form-group input[type="month"],
+.kas-form-panel .form-group input[type="number"],
+.kas-form-panel .form-group input[type="text"] {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #d9e3ec;
+  border-radius: 6px;
+  background: #fff;
+  color: #343b43;
+  font: inherit;
+}
+.kas-form-panel .form-group input:focus {
+  outline: none;
+  border-color: var(--soft);
+  box-shadow: 0 0 0 3px rgba(93, 100, 112, 0.12);
+}
+.kas-dokumen-admin h2 {
+  margin-bottom: 10px;
+}
+
+@media (min-width: 680px) {
+  .kas-ringkasan {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .kas-laporan,
+  .kas-form-panel {
+    padding: 20px;
+  }
+  .kas-laporan-angka {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

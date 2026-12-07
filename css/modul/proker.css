@@ -1,0 +1,77 @@
+/* ==========================================================
+   MODUL / PROGRAM KERJA
+   Program kerja per departemen, badge status, dan chip.
+   ========================================================== */
+
+/* ===== Proker per departemen ===== */
+.blok-dept {
+  margin-bottom: 24px;
+}
+.blok-dept h3 {
+  color: var(--primary);
+  margin-bottom: 10px;
+  text-align: center;
+}
+.daftar-proker li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--putih);
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+}
+.daftar-proker small {
+  display: block;
+  color: #7a8591;
+}
+
+/* ===== Badge status ===== */
+.badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge.terlaksana {
+  background: #d8efe3;
+  color: #2d7a55;
+}
+.badge.belum {
+  background: #f6e7c8;
+  color: #8a6414;
+}
+
+/* ===== Halaman proker per departemen ===== */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+.chip-dept {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: var(--putih);
+  border: 1px solid var(--soft);
+  color: var(--primary);
+}
+.chip-dept.aktif {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--putih);
+}
+.judul-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 32px 0 14px;
+  color: var(--primary);
+  font-size: 1.2rem;
+}

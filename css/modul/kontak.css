@@ -1,0 +1,260 @@
+/* ==========================================================
+   MODUL / KONTAK, MEDIA PARTNERSHIP, SUARA MAHASISWA
+   ========================================================== */
+
+/* ===== Media Partnership & Kerja Sama ===== */
+.halaman-medpar {
+  display: flex;
+  justify-content: center;
+}
+.kerjasama-kartu {
+  width: 100%;
+  max-width: 660px;
+  padding: 44px 36px 36px;
+  background: var(--putih);
+  text-align: center;
+  box-shadow: 0 6px 24px rgba(93, 100, 112, 0.1);
+}
+.kerjasama-ikon {
+  display: inline-flex;
+  color: #4a5260;
+}
+.kerjasama-ikon svg {
+  width: 40px;
+  height: 40px;
+}
+.kerjasama-kartu h1 {
+  margin: 16px 0 14px;
+  font-size: 1.45rem;
+  line-height: 1.35;
+  color: #2b3037;
+}
+.kerjasama-deskripsi {
+  max-width: 490px;
+  margin: 0 auto;
+  color: #5b6571;
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+.kerjasama-aksi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+}
+.tombol-sop,
+.tombol-ajukan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  max-width: 320px;
+  padding: 13px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+.tombol-sop {
+  border: 1px solid #cbd5df;
+  background: var(--putih);
+  color: #3c4652;
+}
+.tombol-sop:hover {
+  background: #f5f8fb;
+  border-color: var(--soft);
+}
+.tombol-ajukan {
+  background: var(--primary);
+  color: var(--putih);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.tombol-ajukan:hover {
+  background: #4b525c;
+  transform: translateY(-1px);
+}
+.kerjasama-pemisah {
+  width: 86%;
+  max-width: 520px;
+  margin: 30px auto 20px;
+  border: 0;
+  border-top: 1px solid #e6edf3;
+}
+.kerjasama-tanya {
+  margin-bottom: 10px;
+  color: #7a8591;
+  font-size: 0.86rem;
+}
+.kerjasama-kontak {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #1f9d55;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.kerjasama-kontak:hover {
+  text-decoration: underline;
+}
+.kerjasama-kontak svg {
+  flex: none;
+}
+@media (max-width: 480px) {
+  .kerjasama-kartu {
+    padding: 32px 20px 26px;
+  }
+  .kerjasama-kartu h1 {
+    font-size: 1.25rem;
+  }
+  .tombol-sop,
+  .tombol-ajukan {
+    padding: 12px 14px;
+    font-size: 0.82rem;
+  }
+  .kerjasama-kontak {
+    font-size: 0.84rem;
+  }
+}
+
+.kontak-grid {
+  display: grid;
+  gap: 20px;
+  margin-top: 24px;
+}
+.kontak-grid .kartu-besar {
+  margin-bottom: 0;
+  height: 100%;
+  text-align: center;
+}
+/* Kartu kontak & media partnership: isi dan tombol rata tengah */
+.kontak-grid .kartu-besar h2 {
+  text-align: center;
+}
+.kontak-grid .tombol-aksi {
+  justify-content: center;
+}
+.info-baris {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.info-baris li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.92rem;
+  text-align: center;
+}
+.info-baris strong {
+  color: var(--primary);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.info-baris a {
+  color: #4a5260;
+  text-decoration: underline;
+  text-decoration-color: rgba(93, 100, 112, 0.3);
+  overflow-wrap: anywhere;
+}
+.peta-wrap {
+  margin-top: 12px;
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+  overflow: hidden;
+}
+.peta-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.tombol-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.tombol-utama {
+  display: inline-block;
+  padding: 11px 24px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--putih);
+  font-weight: 600;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.tombol-utama:hover {
+  background: #4b525c;
+  transform: translateY(-2px);
+}
+.kartu-aspirasi {
+  margin-top: 20px;
+  text-align: center;
+}
+.kartu-aspirasi .tombol-aksi {
+  justify-content: center;
+}
+
+/* ===== Form Suara Mahasiswa ===== */
+.form-suara {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.form-suara .form-group {
+  margin-bottom: 16px;
+}
+.form-suara label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+.form-suara input[type="text"],
+.form-suara input[type="email"],
+.form-suara textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--soft);
+  border-radius: 8px;
+  font: inherit;
+}
+.form-suara input:focus,
+.form-suara textarea:focus {
+  outline: 2px solid var(--primary);
+}
+.form-suara .form-row {
+  display: grid;
+  gap: 14px;
+}
+.cek-anonim {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.cek-anonim input {
+  width: auto;
+}
+
+@media (min-width: 900px) {
+  .kontak-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .form-suara .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}

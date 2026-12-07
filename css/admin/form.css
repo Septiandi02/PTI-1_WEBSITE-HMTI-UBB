@@ -1,0 +1,183 @@
+/* ==========================================================
+   ADMIN / FORM
+   Form input, notifikasi, dan thumbnail di form.
+   ========================================================== */
+.form-admin {
+  max-width: 520px;
+  margin-top: 8px;
+}
+.form-admin.lebar {
+  max-width: 100%;
+}
+.form-row {
+  display: grid;
+  gap: 14px;
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+.form-group {
+  margin-bottom: 16px;
+}
+.form-group label {
+  display: block;
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: #4a5260;
+  margin-bottom: 5px;
+}
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d9e3ec;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+}
+.pw-wrap {
+  position: relative;
+}
+.pw-wrap input {
+  width: 100%;
+  padding-right: 46px;
+}
+.toggle-pw {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #7a8591;
+  cursor: pointer;
+}
+.toggle-pw:hover {
+  background: #eef2f6;
+  color: var(--primary);
+}
+.toggle-pw:focus-visible {
+  outline: 3px solid rgba(20, 137, 243, 0.35);
+  outline-offset: 1px;
+}
+.toggle-pw .ikon-sembunyi {
+  display: none;
+}
+.toggle-pw.tampil .ikon-lihat {
+  display: none;
+}
+.toggle-pw.tampil .ikon-sembunyi {
+  display: block;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group input[type="file"]:focus {
+  outline: none;
+  border-color: var(--soft);
+  box-shadow: 0 0 0 3px rgba(93, 100, 112, 0.12);
+}
+.form-group input[type="date"],
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d9e3ec;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+}
+.form-group input[type="file"] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px dashed #c9d5e0;
+  border-radius: 6px;
+  background: #fbfdff;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.form-group input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 6px 12px;
+  border: 1px solid #d9e3ec;
+  border-radius: 6px;
+  background: #eef2f6;
+  color: #4a5260;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.form-group input[type="file"]::file-selector-button:hover {
+  background: #e3eaf1;
+}
+.form-group textarea {
+  resize: vertical;
+}
+.form-group input[type="date"]:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--soft);
+  box-shadow: 0 0 0 3px rgba(93, 100, 112, 0.12);
+}
+.hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: #7a8591;
+}
+
+/* ===== Notifikasi ===== */
+.flash {
+  margin-bottom: 16px;
+  padding: 11px 15px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+}
+.flash.error {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.flash.sukses {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+/* ===== Thumbnail di form ===== */
+.thumb.lebar {
+  width: 84px;
+  height: 52px;
+}
+.thumb.lebar.besar {
+  width: 200px;
+  height: 120px;
+}
+
+/* ===== Tampilan HP: cegah zoom otomatis iOS ===== */
+@media (max-width: 600px) {
+  .form-group input[type="text"],
+  .form-group input[type="number"],
+  .form-group input[type="date"],
+  .form-group input[type="email"],
+  .form-group input[type="password"],
+  .form-group select,
+  .form-group textarea {
+    font-size: 16px;
+  }
+}
+
+/* ===== Tampilan PC ===== */
+@media (min-width: 700px) {
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
